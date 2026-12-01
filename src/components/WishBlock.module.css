@@ -1,0 +1,31 @@
+.content {
+  margin-bottom: 50vh;
+  margin-left: 96rem;
+}
+
+.textBlock {
+  width: 1120rem;
+  height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: start;
+  color: var(--header-color);
+}
+
+.header {
+  all: unset;
+  font-family: var(--header-font-family);
+  line-height: 102%;
+  font-size: 144rem;
+  margin-bottom: 40rem;
+}
+
+.message {
+  all: unset;
+  line-height: 160%;
+
+  font-family: var(--text-font-family);
+  font-size: 23rem;
+}
