@@ -29,11 +29,13 @@
 .content {
   width: 100%;
   height: 100vh;
+  position: relative;
 }
+
 
 html,
 body {
-  font-size: 0.069vw;
+  font-size: 0.055vw;
 }
 
 @media screen and (max-width: 500px) {
@@ -41,6 +43,12 @@ body {
   body {
     font-size: 0.2564vw;
   }
+}
+
+.progressScaleLayout{
+  position: fixed;
+  bottom: 40rem;
+  left: 96rem;
 }
 
 html,

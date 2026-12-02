@@ -1,4 +1,21 @@
-.progressBar{
-    height: 3rem;
+.content{
+    display: flex;
+    gap: 12rem;
+    align-items: center;
+}
 
+.progressBar {
+  height: 3rem;
+  width: 96rem;
+  background-color: rgba(38, 24, 58, 1);
+}
+
+.progressBarValue{
+    background-color: rgba(195, 186, 209, 1);
+}
+
+.text {
+  font-family: var(--text-font-family);
+  font-size: 15rem;
+  color: rgba(90, 75, 110, 1)
 }
