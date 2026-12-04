@@ -1,4 +1,57 @@
+@font-face {
+  font-family: "Literata";
+  font-weight: normal;
+  font-style: normal;
+  src: url("./assets/fonts/Literata-Regular.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Literata";
+  font-weight: normal;
+  font-style: italic;
+  src: url("./assets/fonts/Literata-Italic.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Unbounded";
+  font-weight: normal;
+  font-style: normal;
+  src: url("./assets/fonts/Unbounded-Medium.ttf") format("truetype");
+}
+
+@font-face {
+  font-family: "Unbounded";
+  font-weight: bolder;
+  font-style: normal;
+  src: url("./assets/fonts/Unbounded-ExtraBold.ttf") format("truetype");
+}
+
+
 * {
   margin: 0;
   padding: 0;
+}
+
+html,
+body {
+  font-size: 0.055vw;
+}
+
+@media screen and (max-width: 500px) {
+  html,
+  body {
+    font-size: 0.2564vw;
+  }
+}
+
+html,
+body {
+  background-color: rgba(220, 213, 230, 1);
+}
+
+:root {
+  --header-font-family: "Unbounded", sans-serif;
+  --header-color: rgba(38, 24, 58, 1);
+  --text-font-family: "Literata", sans-serif;
+  --progressScale-color: rgba(90, 75, 110, 1);
 }

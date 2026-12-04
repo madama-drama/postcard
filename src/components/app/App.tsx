@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
 import "./App.css";
-import { ProgressScale } from "./components/ProgressScale";
-import { WishBlock } from "./components/WishBlock";
-import { texts } from "./components/mock";
-import { useThanosDust } from "./components/dust/useThanosDust";
-import { useOneWayScroll } from "./components/dust/useOneWayScroll";
+import { ProgressScale } from "../progressScale/ProgressScale";
+import { WishBlock } from "../wishBlock/WishBlock";
+import { texts } from "../mock";
+import { useThanosDust } from "../dust/useThanosDust";
+import { useOneWayScroll } from "../dust/useOneWayScroll";
 
 export const App = () => {
   const resetDust = useThanosDust();
