@@ -9,7 +9,7 @@
  */
 
 /** Position of the dust front, as a fraction of viewport height from the top. */
-const FRONT = 0.33;
+export const FRONT = 0.27;
 /** Minimum scroll distance (fraction of viewport height) to sweep one line. */
 const MIN_SWEEP = 0.1;
 /** Hard cap on live particles, to keep frames cheap. */

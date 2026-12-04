@@ -4,14 +4,13 @@ import { ProgressScale } from "../progressScale/ProgressScale";
 import { WishBlock } from "../wishBlock/WishBlock";
 import { texts } from "../mock";
 import { useThanosDust } from "../dust/useThanosDust";
-import { useOneWayScroll } from "../dust/useOneWayScroll";
+import { FRONT } from "../dust/ThanosDust";
 
 export const App = () => {
   const resetDust = useThanosDust();
-  const resetScroll = useOneWayScroll();
 
   const restart = () => {
-    resetScroll();
+    window.scrollTo(0, 0);
     resetDust();
   };
 
@@ -37,6 +36,8 @@ export const App = () => {
 
   return (
     <div className="content">
+      {/* @ts-expect-error сколько лет прошло */}
+      <div className="FRONT" style={{ "--FRONT": `${FRONT * 100}vh` }}></div>
       {content}
 
       <div className="progressScaleLayout">
