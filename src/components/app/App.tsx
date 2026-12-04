@@ -8,9 +8,17 @@ import { FRONT } from "../dust/ThanosDust";
 
 export const App = () => {
   const resetDust = useThanosDust();
+  const [scrollY, setScrollY] = useState(0);
+  const [minCountDestroy, setMinCountDestroy] = useState(100);
+
+  const updateDestroy = (count: number)=>{
+    setMinCountDestroy(count)
+  }
 
   const restart = () => {
     window.scrollTo(0, 0);
+    updateDestroy(100);
+    setScrollY(0);
     resetDust();
   };
 
@@ -26,8 +34,6 @@ export const App = () => {
     />
   ));
 
-  const [scrollY, setScrollY] = useState(0);
-
   useEffect(() => {
     const onScroll = () => setScrollY(window.scrollY);
     document.addEventListener("scroll", onScroll);
@@ -41,7 +47,11 @@ export const App = () => {
       {content}
 
       <div className="progressScaleLayout">
-        <ProgressScale scrollY={scrollY} />
+        <ProgressScale
+          scrollY={scrollY}
+          minCountDestroy={minCountDestroy}
+          updateMinCountDestroy={updateDestroy}
+        />
       </div>
     </div>
   );

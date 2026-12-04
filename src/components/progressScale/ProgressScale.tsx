@@ -3,13 +3,14 @@ import s from "./ProgressScale.module.css";
 
 type TProgressScaleProps = {
   scrollY: number;
+  minCountDestroy: number;
+  updateMinCountDestroy: (count: number) => void;
 };
 
-let minCount = 100;
-
-const percentcentDestroy = (scrollY: number) => {
+const percentcentDestroy = (args: TProgressScaleProps) => {
+  const { scrollY, minCountDestroy: minCount, updateMinCountDestroy } = args;
   if (scrollY === 0) {
-    return 100;
+    return minCount;
   }
 
   const count = Math.max(
@@ -23,19 +24,19 @@ const percentcentDestroy = (scrollY: number) => {
     ),
   );
 
-  minCount = Math.min(count, minCount);
+  updateMinCountDestroy(Math.min(count, minCount));
 
   return minCount;
 };
 
 export const ProgressScale = (props: TProgressScaleProps) => {
-  const { scrollY } = props;
   const progressRef = useRef<HTMLDivElement>(null);
 
-  const countDestroy = percentcentDestroy(scrollY);
+  const countDestroy = percentcentDestroy(props);
+
   useEffect(() => {
     const scrollEvent = () => {
-      progressRef.current!.style.transform = `scaleX(${countDestroy/100})`;
+      progressRef.current!.style.transform = `scaleX(${countDestroy / 100})`;
     };
 
     window.addEventListener("scroll", scrollEvent);
@@ -43,11 +44,12 @@ export const ProgressScale = (props: TProgressScaleProps) => {
     return () => {
       window.removeEventListener("scroll", scrollEvent);
     };
-  });
+  }, [countDestroy]);
+
   return (
     <div className={s.content}>
       <div className={s.progressBar}>
-        <div className={s.progressBarValue}  ref={progressRef}></div>
+        <div className={s.progressBarValue} ref={progressRef}></div>
       </div>
       <p
         className={s.text}
