@@ -1,5 +1,5 @@
 import type { FC } from "react";
-import s from './WishBlock.module.css';
+import s from "./WishBlock.module.css";
 
 type TWishBlockProps = {
   header: string;
@@ -21,12 +21,22 @@ export const WishBlock: FC<TWishBlockProps> = (props) => {
   const dust = dissolvable ? { "data-dust": "" } : {};
 
   return (
-    <div className={s.content}>
-      <div className={s.textBlock}>
-        <h1 className={s.header} {...dust} dangerouslySetInnerHTML={{__html: header}}></h1>
-        <p className={s.message} {...dust} dangerouslySetInnerHTML={{__html: message}}></p>
+      <div className={s.content}>
+        <h1
+          className={s.header}
+          {...dust}
+          dangerouslySetInnerHTML={{ __html: header }}
+        ></h1>
+        <p
+          className={s.message}
+          {...dust}
+          dangerouslySetInnerHTML={{ __html: message }}
+        ></p>
+        {hasButton ? (
+          <button onClick={onButtonClick} className={s.restartButton}>
+            Рассыпать еще раз
+          </button>
+        ) : null}
       </div>
-      {hasButton ? <button onClick={onButtonClick}>Рассыпать еще раз</button> : null}
-    </div>
   );
 };

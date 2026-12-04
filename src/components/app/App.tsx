@@ -16,6 +16,9 @@ export const App = () => {
   }
 
   const restart = () => {
+    const audio = new Audio('src/assets/audio/morty.mp3')
+
+    audio.play()
     window.scrollTo(0, 0);
     updateDestroy(100);
     setScrollY(0);

@@ -1,9 +1,7 @@
 .content {
   margin-bottom: 50vh;
   margin-left: 96rem;
-}
 
-.textBlock {
   width: 1120rem;
   height: 100vh;
 
@@ -28,4 +26,21 @@
 
   font-family: var(--text-font-family);
   font-size: 23rem;
+}
+
+.restartButton {
+  all: unset;
+
+  width: 254rem;
+  height: 52rem;
+  background-color: rgba(38, 24, 58, 1);
+  border-radius: 999rem;
+
+  margin-top: 40rem;
+
+  color: rgba(238, 233, 244, 1);
+  font-family: var(--header-font-family);
+  line-height: 120%;
+  font-size: 16rem;
+  text-align: center;
 }

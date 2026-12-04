@@ -31,12 +31,26 @@ const percentcentDestroy = (args: TProgressScaleProps) => {
 
 export const ProgressScale = (props: TProgressScaleProps) => {
   const progressRef = useRef<HTMLDivElement>(null);
-
-  const countDestroy = percentcentDestroy(props);
+  const countDestroy = useRef<number>(0);
+  // eslint-disable-next-line react-hooks/refs
+  countDestroy.current = percentcentDestroy(props);
 
   useEffect(() => {
+    const audio = new Audio("src/assets/audio/knee.mp3");
+    let timer: number | null = null;
+
     const scrollEvent = () => {
-      progressRef.current!.style.transform = `scaleX(${countDestroy / 100})`;
+      if (timer) {
+        clearTimeout(timer);
+      }
+
+      audio.play();
+      progressRef.current!.style.transform = `scaleX(${countDestroy.current / 100})`;
+
+      timer = setTimeout(() => {
+        audio.pause();
+        audio.currentTime = 0;
+      }, 700);
     };
 
     window.addEventListener("scroll", scrollEvent);
@@ -44,7 +58,7 @@ export const ProgressScale = (props: TProgressScaleProps) => {
     return () => {
       window.removeEventListener("scroll", scrollEvent);
     };
-  }, [countDestroy]);
+  }, []);
 
   return (
     <div className={s.content}>
@@ -54,7 +68,8 @@ export const ProgressScale = (props: TProgressScaleProps) => {
       <p
         className={s.text}
         dangerouslySetInnerHTML={{
-          __html: `Сайт цел на ${countDestroy}%`,
+          // eslint-disable-next-line react-hooks/refs
+          __html: `Сайт цел на ${countDestroy.current}%`,
         }}
       ></p>
     </div>
