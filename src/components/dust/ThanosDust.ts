@@ -8,8 +8,6 @@
  * and to the right. Dissolving is one-way: scrolling back never restores text.
  */
 
-/** Position of the dust front, as a fraction of viewport height from the top. */
-export const FRONT = 0.27;
 /** Minimum scroll distance (fraction of viewport height) to sweep one line. */
 const MIN_SWEEP = 0.1;
 /** Hard cap on live particles, to keep frames cheap. */
@@ -94,9 +92,11 @@ export class ThanosDust {
   private lastFront = -1;
   private reducedMotion: boolean;
   private destroyed = false;
+  private FRONT = 0;
 
-  constructor() {
+  constructor(FRONT: number) {
     this.canvas = document.createElement("canvas");
+    this.FRONT = FRONT;
     Object.assign(this.canvas.style, {
       position: "fixed",
       inset: "0",
@@ -233,7 +233,7 @@ export class ThanosDust {
     const dt = this.lastTime ? Math.min((time - this.lastTime) / 1000, 0.05) : 0;
     this.lastTime = time;
 
-    const front = window.scrollY + window.innerHeight * FRONT;
+    const front = window.scrollY + window.innerHeight * this.FRONT;
     if (front !== this.lastFront) {
       this.advance(front);
       this.lastFront = front;

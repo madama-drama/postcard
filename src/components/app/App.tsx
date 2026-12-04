@@ -1,13 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import "./App.css";
 import { ProgressScale } from "../progressScale/ProgressScale";
 import { WishBlock } from "../wishBlock/WishBlock";
 import { texts } from "../mock";
 import { useThanosDust } from "../dust/useThanosDust";
-import { FRONT } from "../dust/ThanosDust";
+
 
 export const App = () => {
-  const resetDust = useThanosDust();
+  const thanosDustFrontRef = useRef<HTMLDivElement>(null)
+  const [resetDust, FRONT] = useThanosDust(thanosDustFrontRef);
   const [scrollY, setScrollY] = useState(0);
   const [minCountDestroy, setMinCountDestroy] = useState(100);
 
@@ -28,6 +29,7 @@ export const App = () => {
   const content = texts.map((elem, index) => (
     <WishBlock
       key={index}
+      textRef={index === 0 ? thanosDustFrontRef : undefined}
       header={elem.header}
       message={elem.message}
       hasButton={elem.hasButton}

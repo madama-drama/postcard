@@ -1,5 +1,5 @@
-import type { FC } from "react";
-import s from "./WishBlock.module.css";
+import type { FC, RefObject } from "react";
+import s from './WishBlock.module.css';
 
 type TWishBlockProps = {
   header: string;
@@ -8,6 +8,7 @@ type TWishBlockProps = {
   /** Turn the text into dust while scrolling. */
   dissolvable?: boolean;
   onButtonClick?: () => void;
+  textRef?: RefObject<HTMLDivElement | null>
 };
 
 export const WishBlock: FC<TWishBlockProps> = (props) => {
@@ -17,6 +18,7 @@ export const WishBlock: FC<TWishBlockProps> = (props) => {
     hasButton = false,
     dissolvable = true,
     onButtonClick,
+    textRef,
   } = props;
   const dust = dissolvable ? { "data-dust": "" } : {};
 
@@ -25,6 +27,7 @@ export const WishBlock: FC<TWishBlockProps> = (props) => {
         <h1
           className={s.header}
           {...dust}
+          ref={textRef}
           dangerouslySetInnerHTML={{ __html: header }}
         ></h1>
         <p
