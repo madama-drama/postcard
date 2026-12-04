@@ -5,18 +5,28 @@ type TWishBlockProps = {
   header: string;
   message: string;
   hasButton: boolean;
+  /** Turn the text into dust while scrolling. */
+  dissolvable?: boolean;
+  onButtonClick?: () => void;
 };
 
 export const WishBlock: FC<TWishBlockProps> = (props) => {
-  const { header, message, hasButton = false } = props;
+  const {
+    header,
+    message,
+    hasButton = false,
+    dissolvable = true,
+    onButtonClick,
+  } = props;
+  const dust = dissolvable ? { "data-dust": "" } : {};
 
   return (
     <div className={s.content}>
       <div className={s.textBlock}>
-        <h1 className={s.header} dangerouslySetInnerHTML={{__html: header}}></h1>
-        <p className={s.message} dangerouslySetInnerHTML={{__html: message}}></p>
+        <h1 className={s.header} {...dust} dangerouslySetInnerHTML={{__html: header}}></h1>
+        <p className={s.message} {...dust} dangerouslySetInnerHTML={{__html: message}}></p>
       </div>
-      {hasButton ? <button>Рассыпать еще раз</button> : null}
+      {hasButton ? <button onClick={onButtonClick}>Рассыпать еще раз</button> : null}
     </div>
   );
 };
