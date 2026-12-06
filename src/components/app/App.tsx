@@ -6,12 +6,15 @@ import { texts } from "../../lib/mock";
 import { useThanosDust } from "../../lib/dust/useThanosDust";
 
 import s from "./App.module.css";
+import { Modal } from "../modalInvite/ModalInvite";
+import { createPortal } from "react-dom";
 
 export const App = () => {
   const thanosDustFrontRef = useRef<HTMLDivElement>(null);
   const [resetDust, FRONT] = useThanosDust(thanosDustFrontRef);
   const [scrollY, setScrollY] = useState(0);
   const [minCountDestroy, setMinCountDestroy] = useState(100);
+  const [showModal, setShowModal] = useState(true);
 
   const updateDestroy = (count: number) => {
     setMinCountDestroy(count);
@@ -27,7 +30,7 @@ export const App = () => {
     resetDust();
   };
 
-  const content = texts.map((elem, index) => (
+  const wishBlocks = texts.map((elem, index) => (
     <WishBlock
       key={index}
       textRef={index === 0 ? thanosDustFrontRef : undefined}
@@ -50,7 +53,7 @@ export const App = () => {
     <div className={s.content}>
       <div className={s.FRONT} style={{ "--FRONT": `${FRONT * 100}vh` }} />
 
-      <div className={s.content__blocks}>{content}</div>
+      <div className={s.content__blocks}>{wishBlocks}</div>
 
       <div className={s.progressScaleLayout}>
         <ProgressScale
@@ -59,6 +62,12 @@ export const App = () => {
           updateMinCountDestroy={updateDestroy}
         />
       </div>
+
+      {showModal &&
+        createPortal(
+          <Modal onClose={() => setShowModal(false)} />,
+          document.body,
+        )}
     </div>
   );
 };
