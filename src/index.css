@@ -55,6 +55,7 @@ body {
   --text-font-family: "Literata", sans-serif;
   --progressScale-color: rgba(90, 75, 110, 1);
 }
+
 html{
   scrollbar-width: none;
 }

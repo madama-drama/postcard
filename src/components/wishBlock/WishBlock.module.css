@@ -30,6 +30,7 @@
 
 .restartButton {
   all: unset;
+  cursor: pointer;
 
   width: 254rem;
   height: 52rem;

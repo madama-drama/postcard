@@ -246,10 +246,10 @@ export class ThanosDust {
   /** Dissolve every line the front has reached. Never goes backwards. */
   private advance(front: number) {
     for (const line of this.lines) {
-      if (line.start >= front) break;
+      if (line.top >= front) break;
       if (line.frac >= 1) continue;
 
-      const frac = Math.min(1, (front - line.start) / line.sweep);
+      const frac = Math.min(1, (front - line.top) / line.height);
       if (frac <= line.frac) continue;
       line.frac = frac;
 
