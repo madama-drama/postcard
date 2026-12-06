@@ -1,25 +1,26 @@
 import { useEffect, useRef, useState } from "react";
-import "./App.css";
+
 import { ProgressScale } from "../progressScale/ProgressScale";
 import { WishBlock } from "../wishBlock/WishBlock";
-import { texts } from "../mock";
-import { useThanosDust } from "../dust/useThanosDust";
+import { texts } from "../../lib/mock";
+import { useThanosDust } from "../../lib/dust/useThanosDust";
 
+import s from "./App.module.css";
 
 export const App = () => {
-  const thanosDustFrontRef = useRef<HTMLDivElement>(null)
+  const thanosDustFrontRef = useRef<HTMLDivElement>(null);
   const [resetDust, FRONT] = useThanosDust(thanosDustFrontRef);
   const [scrollY, setScrollY] = useState(0);
   const [minCountDestroy, setMinCountDestroy] = useState(100);
 
-  const updateDestroy = (count: number)=>{
-    setMinCountDestroy(count)
-  }
+  const updateDestroy = (count: number) => {
+    setMinCountDestroy(count);
+  };
 
   const restart = () => {
-    const audio = new Audio('src/assets/audio/morty.mp3')
+    const audio = new Audio("src/assets/audio/morty.mp3");
 
-    audio.play()
+    audio.play();
     window.scrollTo(0, 0);
     updateDestroy(100);
     setScrollY(0);
@@ -46,12 +47,12 @@ export const App = () => {
   }, []);
 
   return (
-    <div className="content">
-      {/* @ts-expect-error сколько лет прошло */}
-      <div className="FRONT" style={{ "--FRONT": `${FRONT * 100}vh` }}></div>
-      {content}
+    <div className={s.content}>
+      <div className={s.FRONT} style={{ "--FRONT": `${FRONT * 100}vh` }} />
 
-      <div className="progressScaleLayout">
+      <div className={s.content__blocks}>{content}</div>
+
+      <div className={s.progressScaleLayout}>
         <ProgressScale
           scrollY={scrollY}
           minCountDestroy={minCountDestroy}

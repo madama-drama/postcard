@@ -64,7 +64,7 @@ const splitIntoWords = (root: HTMLElement) => {
   while (walker.nextNode()) textNodes.push(walker.currentNode as Text);
 
   for (const node of textNodes) {
-    const parts = (node.textContent ?? "").split(/(\s+)/);
+    const parts = (node.textContent ?? "").split(/( +)/);
     const frag = document.createDocumentFragment();
     for (const part of parts) {
       if (!part) continue;

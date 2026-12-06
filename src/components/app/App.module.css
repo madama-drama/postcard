@@ -1,0 +1,33 @@
+.content {
+  position: relative;
+
+  --app-content-padding: 96rem;
+  padding: 0 var(--app-content-padding);
+}
+
+.content__blocks {
+  display: flex;
+  flex-direction: column;
+  gap: 50vh;
+}
+
+.progressScaleLayout {
+  position: fixed;
+  bottom: 40rem;
+  left: var(--app-content-padding);
+}
+
+.FRONT {
+  position: fixed;
+  inset: var(--FRONT) 0 0;
+
+  width: 100%;
+  height: 2px;
+  background-color: var(--header-color);
+}
+
+@media (max-width: 700px) {
+  .content {
+    --app-content-padding: 24rem;
+  }
+}
