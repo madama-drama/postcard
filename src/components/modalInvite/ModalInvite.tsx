@@ -1,6 +1,6 @@
 import { ModalLayout } from "./ModalLayout";
 
-import s from "./modal.module.css";
+import s from "./Modal.module.css";
 
 type TModalInvite = {
   onClose: () => void;

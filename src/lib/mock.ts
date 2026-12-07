@@ -9,7 +9,7 @@ export interface WishBlockText {
 export const texts: WishBlockText[] = [
   {
     header: "Славентий,<br />тебе<br />тридцать",
-    message: "Листай аккуратно: этот сайт, как<br />и&nbsp;молодость, сделан не&nbsp;на&nbsp;века.",
+    message: "Листай аккуратно - время необратимо",
     hasButton: false,
   },
   {

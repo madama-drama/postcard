@@ -8,14 +8,16 @@ import { useThanosDust } from "../../lib/dust/useThanosDust";
 import s from "./App.module.css";
 import { Modal } from "../modalInvite/ModalInvite";
 import { createPortal } from "react-dom";
+import { useBodyScrollLock } from "../../lib/useScrollBodyLock";
 
 export const App = () => {
   const thanosDustFrontRef = useRef<HTMLDivElement>(null);
-  const [resetDust, FRONT] = useThanosDust(thanosDustFrontRef);
+  const [resetDust] = useThanosDust(thanosDustFrontRef);
   const [scrollY, setScrollY] = useState(0);
   const [minCountDestroy, setMinCountDestroy] = useState(100);
   const [showModal, setShowModal] = useState(true);
 
+  useBodyScrollLock({enabled: showModal})
   const updateDestroy = (count: number) => {
     setMinCountDestroy(count);
   };
@@ -35,6 +37,7 @@ export const App = () => {
       key={index}
       textRef={index === 0 ? thanosDustFrontRef : undefined}
       header={elem.header}
+      headerMobileSize={elem.headerMobileSize}
       message={elem.message}
       hasButton={elem.hasButton}
       // The last block (with the button) stays whole as the finale.
@@ -51,7 +54,7 @@ export const App = () => {
 
   return (
     <div className={s.content}>
-      <div className={s.FRONT} style={{ "--FRONT": `${FRONT * 100}vh` }} />
+      {/* <div className={s.FRONT} style={{ "--FRONT": `${FRONT * 100}vh` }} /> */}
 
       <div className={s.content__blocks}>{wishBlocks}</div>
 

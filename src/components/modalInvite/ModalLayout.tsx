@@ -9,9 +9,9 @@ export const ModalLayout = (props: TModalOverlayLayout) => {
   const { children } = props;
 
   return (
-    <div className={s.back}>
+    <div className={s.modal}>
       <div className={s.shadow} />
-      {children}
+      <div className={s.layout}>{children}</div>
     </div>
   );
 };
