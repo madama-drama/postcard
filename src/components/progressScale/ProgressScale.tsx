@@ -1,4 +1,6 @@
 import { useEffect, useRef } from "react";
+
+import kneeMp3 from '../../assets/audio/knee.mp3'
 import s from "./ProgressScale.module.css";
 
 type TProgressScaleProps = {
@@ -36,7 +38,7 @@ export const ProgressScale = (props: TProgressScaleProps) => {
   countDestroy.current = percentcentDestroy(props);
 
   useEffect(() => {
-    const audio = new Audio("src/assets/audio/knee.mp3");
+    const audio = new Audio(kneeMp3);
     let timer: number | null = null;
 
     const scrollEvent = () => {

@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 
 import { ProgressScale } from "../progressScale/ProgressScale";
 import { WishBlock } from "../wishBlock/WishBlock";
 import { texts } from "../../lib/mock";
 import { useThanosDust } from "../../lib/dust/useThanosDust";
 
-import s from "./App.module.css";
 import { Modal } from "../modalInvite/ModalInvite";
-import { createPortal } from "react-dom";
 import { useBodyScrollLock } from "../../lib/useScrollBodyLock";
+import mortyAudio from '../../assets/audio/morty.mp3'
+import s from "./App.module.css";
 
 export const App = () => {
   const thanosDustFrontRef = useRef<HTMLDivElement>(null);
@@ -23,7 +24,7 @@ export const App = () => {
   };
 
   const restart = () => {
-    const audio = new Audio("src/assets/audio/morty.mp3");
+    const audio = new Audio(mortyAudio);
 
     audio.play();
     window.scrollTo(0, 0);
